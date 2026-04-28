@@ -1,0 +1,25 @@
+# Ensure C# shows as the primary language on GitHub
+Project/wwwroot/lib/** linguist-vendored
+Project/wwwroot/bootstrap/** linguist-vendored
+Project/wwwroot/parallax/** linguist-vendored
+Project/wwwroot/smoothscroll/** linguist-vendored
+Project/wwwroot/socicon/** linguist-vendored
+Project/wwwroot/formoid/** linguist-vendored
+Project/wwwroot/mobirise/** linguist-vendored
+Project/wwwroot/web/** linguist-vendored
+Project/wwwroot/ytplayer/** linguist-vendored
+Project/wwwroot/dropdown/** linguist-vendored
+
+# Binary assets
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.bmp binary
+*.ico binary
+*.eot binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.svg binary
+*.pdf binary

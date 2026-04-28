@@ -1,0 +1,157 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+   var cartCount = HttpContextAccessor?.HttpContext?.Session.GetInt32("CartCount") ?? 0;
+}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="generator" content="Mobirise v5.7.8, mobirise.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <link rel="shortcut icon" href="~/images/coffee-icon-sign-symbol-design-free-png.webp" type="image/x-icon">
+    <meta name="description" content="">
+
+
+    <title>Home</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/web/assets/mobirise-icons2/mobirise2.css">
+    <link rel="stylesheet" href="~/web/assets/mobirise-icons-bold/mobirise-icons-bold.css">
+    <link rel="stylesheet" href="~/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/bootstrap/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="~/bootstrap/css/bootstrap-reboot.min.css">
+    <link rel="stylesheet" href="~/parallax/jarallax.css">
+    <link rel="stylesheet" href="~/dropdown/css/style.css">
+    <link rel="stylesheet" href="~/socicon/css/styles.css">
+    <link rel="stylesheet" href="~/theme/css/style.css">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap"></noscript>
+    <link rel="preload" as="style" href="~/mobirise/css/mbr-additional.css">
+    <link rel="stylesheet" href="~/mobirise/css/mbr-additional.css" type="text/css">
+
+     <style>
+
+  .search-box{
+    width: fit-content;
+    height: fit-content;
+    position: relative;
+  }
+  .input-search{
+    height: 50px;
+    width: 50px;
+    border-style: none;
+    padding: 10px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    outline: none;
+    border-radius: 25px;
+    transition: all .5s ease-in-out;
+    background-color: light gray;
+    padding-right: 40px;
+    color:black;
+  }
+  .input-search::placeholder{
+    color:rgba(255,255,255,.5);
+    font-size: 18px;
+    letter-spacing: 2px;
+    font-weight: 100;
+  }
+  .btn-search{
+    width: 50px;
+    height: 50px;
+    border-style: none;
+    font-size: 20px;
+    font-weight: bold;
+    outline: none;
+    cursor: pointer;
+    border-radius: 50%;
+    position: absolute;
+    right: 0px;
+    color:black ;
+    background-color:transparent;
+    pointer-events: painted;  
+  }
+  .btn-search:focus ~ .input-search{
+    width: 300px;
+    border-radius: 0px;
+    background-color: transparent;
+    border-bottom:1px solid rgba(255,255,255,.5);
+    transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
+  }
+  .input-search:focus{
+    width: 300px;
+    border-radius: 0px;
+    background-color: transparent;
+    border-bottom:1px solid rgba(255,255,255,.5);
+    transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
+  }
+  .input-search:focus,
+.btn-search:focus ~ .input-search {
+    border-color: #000; /* Updated to black */
+}
+
+
+
+    </style>
+
+
+</head>
+<body>
+
+    <section data-bs-version="5.1" class="menu menu3 cid-tsEQosCCDP" once="menu" id="menu3-0">
+        <nav class="navbar navbar-dropdown navbar-fixed-top navbar-expand-lg">
+            <div class="container">
+                <div class="navbar-brand">
+                    <span class="navbar-logo">
+                        <a asp-controller="Home" asp-action="Index">
+                            <img src="https://images.crunchbase.com/image/upload/c_pad,f_auto,q_auto:eco,dpr_1/gbrhbvtx8spxtncokv6t" alt=" Shop" style="height: 3rem;">
+                        </a>
+                    </span>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbarSupportedContent" data-bs-target="#navbarSupportedContent" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <div class="search-box">
+        <button class="btn-search"><i class="fas fa-search"></i></button>
+        <input type="text" class="input-search" placeholder="Type to Search...">
+      </div>
+                    <ul class="navbar-nav nav-dropdown nav-right" data-app-modern-menu="true">
+                        <li class="nav-item"><a class="nav-link link text-black show display-4" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link link text-black show display-4" asp-controller="Products" asp-action="Shop">Shop </a></li>
+                        <li class="nav-item"><a class="nav-link link text-black show display-4" asp-controller="Contact" asp-action="Index">Contact</a></li>
+                        <partial name="_LoginPartial"> </partial>
+                        <li class="nav-item">
+                            <a class="nav-link link text-black show display-4" asp-controller="ShoppingCart" asp-action="Index">
+                                <span class="mobi-mbri mobi-mbri-shopping-bag mbr-iconfont mbr-iconfont-btn"><small>(@cartCount)</small></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                 
+            </div>
+        </nav>
+    </section>
+
+    @RenderBody()
+
+    <script src="~/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/parallax/jarallax.js"></script>
+    <script src="~/smoothscroll/smooth-scroll.js"></script>
+    <script src="~/ytplayer/index.js"></script>
+    <script src="~/dropdown/js/navbar-dropdown.js"></script>
+    <script src="~/theme/js/script.js"></script>
+    @await RenderSectionAsync("Scripts",false);
+</body>
+</html>

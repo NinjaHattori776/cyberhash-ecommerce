@@ -1,0 +1,57 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<style>
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh; /* Adjust as needed for your design */
+        text-align: center;
+    }
+
+    form {
+        margin-top: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        margin-top: 20px;
+    }
+
+    .logout-button {
+        background-color: #007bff; /* Blue color */
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .logout-button:hover {
+            background-color: #0056b3; /* Darker shade of blue on hover */
+        }
+</style>
+
+<header>
+    <h1>@ViewData["Title"]</h1>
+
+    @{
+        if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <button type="submit" class="logout-button">Click here to Logout</button>
+            </form>
+        }
+        else
+        {
+            <p>You have successfully logged out of the application. See you soon next time!</p>
+        }
+    }
+</header>
